@@ -1,5 +1,10 @@
 #include "material.h"
 
+/**
+ * @file material.cpp
+ * @brief Material helper implementations.
+ */
+
 Float Dielectric::reflectance(Float cosine, Float refraction_index) {
   // Use Schlick's approximation for reflectance.
   Float r0 = (1 - refraction_index) / (1 + refraction_index);

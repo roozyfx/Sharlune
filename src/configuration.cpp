@@ -7,6 +7,11 @@
 
 #include "vectormath.h"
 
+/**
+ * @file configuration.cpp
+ * @brief TOML parsing of the render settings.
+ */
+
 Configuration loadConfig(const std::string& filepath) {
   Configuration config;
 

@@ -11,11 +11,18 @@
 #include "ray.h"
 #include "vectormath.h"
 
+/**
+ * @file hit_strategies.cpp
+ * @brief Ray-geometry intersection implementations.
+ */
+
 bool hit_sphere(const Sphere& s, const Ray& r, const Interval& tt,
                 HitRecord& record) {
   const auto d = r.direction();
   const auto oc = s.center() - r.origin();
 
+  // Simplified quadratic: with b = -2h the discriminant reduces to h*h - a*c
+  // and the roots to (h -/+ sqrt(disc)) / a.
   const auto a = length_squared(d);
   const auto h = dot(d, oc);
   const auto c = length_squared(oc) - s.radius() * s.radius();
@@ -24,6 +31,7 @@ bool hit_sphere(const Sphere& s, const Ray& r, const Interval& tt,
   if (discriminant < 0) return false;
   const auto sqrtdisc = std::sqrt(discriminant);
 
+  // Prefer the nearer root; fall back to the farther one if it is out of range.
   auto root = (h - sqrtdisc) / a;
   if (!tt.surrounds(root)) {
     root = (h + sqrtdisc) / a;

@@ -12,6 +12,11 @@
 
 using namespace OPENEXR_IMF_NAMESPACE;
 
+/**
+ * @file exr_image.cpp
+ * @brief OpenEXR output.
+ */
+
 EXRImage::EXRImage(std::string_view filename, const size_t width,
                    const size_t height, const int max_val,
                    const size_t num_channels)
@@ -29,6 +34,8 @@ void EXRImage::write(const DataStorage& data) {
     std::copy(row.cbegin(), row.cend(), std::back_inserter(flat_data));
   }
 
+  // Re-interleave the flat buffer into OpenEXR's Rgba pixels, with an opaque
+  // alpha since the renderer produces none.
   Array2D<Rgba> pixels(static_cast<long>(height_), static_cast<long>(width_));
   for (int y = 0; y < static_cast<int>(height_); y++) {
     for (int x = 0; x < static_cast<int>(width_); x++) {

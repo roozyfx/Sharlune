@@ -6,6 +6,23 @@
 
 #include "common.h"
 
+/**
+ * @file vectormath_test.cpp
+ * @brief Unit tests for the tuple algebra of vectormath.h.
+ *
+ * Covers the storage and construction of tuples, each CRTP skill in turn, and
+ * the compile-time guarantees of the affine type system: that points cannot be
+ * added to points, that a point minus a point is a vector, and that only
+ * @ref Vec3 has a cross product.
+ */
+
+/**
+ * @brief Compares two values at the precision of @ref Float.
+ *
+ * Wraps gtest's floating-point comparison with @ref Float as the template
+ * argument, so the tests follow the project's scalar type whether it is
+ * configured as float or double.
+ */
 // pass Float to gtest macro template, to test both double and float easily
 #define EXPECT_FLOATINGPOINT_EQ(val1, val2)                                 \
   EXPECT_PRED_FORMAT2(::testing::internal::CmpHelperFloatingPointEQ<Float>, \
@@ -265,12 +282,15 @@ TEST(TupleUtilTest, Printable) {
   EXPECT_EQ(ss4.str(), "1 0 0.5 0.25");
 }
 
+/// Satisfied when a value of type @p A can be added to one of type @p B.
 template <typename A, typename B>
 concept CanAdd = requires(A a, B b) { a + b; };
 
+/// Satisfied when a value of type @p B can be subtracted from one of type @p A.
 template <typename A, typename B>
 concept CanSubtract = requires(A a, B b) { a - b; };
 
+/// Satisfied when the cross product of an @p A and a @p B is well-formed.
 template <typename A, typename B>
 concept CanCross = requires(A a, B b) { cross(a, b); };
 

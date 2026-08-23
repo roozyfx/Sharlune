@@ -4,6 +4,11 @@
 
 #include "common.h"
 
+/**
+ * @file ppm_image.cpp
+ * @brief Plain-text PPM (P3) output.
+ */
+
 PPMImage::PPMImage(std::string_view filename, const size_t width,
                    const size_t height, const int max_val,
                    const size_t num_channels)

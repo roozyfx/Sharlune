@@ -10,6 +10,11 @@
 #include "render_nodes.h"
 #include "vectormath.h"
 
+/**
+ * @file scene.cpp
+ * @brief The hard-coded demo scene.
+ */
+
 UPtr<RenderNodes> create_world() {
   auto material_ground = Lambertian(Color(0.8, 0.8, 0.0) * 255);
   auto material_center = Lambertian(Color(0.1, 0.2, 0.5) * 255);

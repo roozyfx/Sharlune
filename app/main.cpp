@@ -13,6 +13,23 @@
 #include "scene.h"
 #include "types.h"
 
+/**
+ * @file main.cpp
+ * @brief Application entry point: configure, build the scene, render, save.
+ */
+
+/**
+ * @brief Renders the scene described by the configuration file.
+ *
+ * Loads the configuration, builds the scene and the camera, selects the output
+ * format, and runs the multi-threaded render.
+ *
+ * @param argc Argument count.
+ * @param argv Argument vector; argv[1] optionally names the configuration
+ *             file, defaulting to "configuration.toml".
+ * @return EXIT_SUCCESS on a completed render, EXIT_FAILURE if the configured
+ *         output format is not supported.
+ */
 int main(int argc, char** argv) {
   const auto config_file = (argc == 2) ? argv[1] : "configuration.toml";
   const auto config{loadConfig(config_file)};

@@ -4,9 +4,11 @@
 
 #include "vectormath.h"
 
-/*
-Generate random number in range [0, 1]
-*/
+/**
+ * @file rng.cpp
+ * @brief Thread-local random number generation.
+ */
+
 Float random_number() {
   static thread_local std::uniform_real_distribution<Float> distribution(
       Float(0), Float(1));
@@ -15,23 +17,19 @@ Float random_number() {
   return distribution(generator);
 }
 
-/*
-Generate random number in range [min, max]
-*/
 Float random_number(const Float min, const Float max) {
   return min + (max - min) * random_number();
 }
 
-/*
-Generate random Vec3 with each element in range [min, max]
-*/
 Vec3 random_vec3(const Float min, const Float max) {
   return Vec3(random_number(min, max), random_number(min, max),
               random_number(min, max));
 }
 
-// Generate a uniformly distributed unit vector on the unit-sphere
 Vec3 random_unit_vector() {
+  // Rejection sampling: keep drawing inside the [-1, 1] cube until the sample
+  // also falls inside the unit sphere, then project it onto the surface. The
+  // lower bound rejects samples too short to normalize without overflowing.
   while (true) {
     // generate a random vector in [-1, -1] cube
     Vec3 v = random_vec3(-1, 1);

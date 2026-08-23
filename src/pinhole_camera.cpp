@@ -8,6 +8,11 @@
 #include "scatter.h"
 #include "vectormath.h"
 
+/**
+ * @file pinhole_camera.cpp
+ * @brief Sampling and recursive ray tracing for the pinhole camera.
+ */
+
 Point3 PinholeCamera::pixel_sample(const size_t x, const size_t y) const {
   const auto half_u{u_length_ * Float(0.5)};
   const auto half_v{v_length_ * Float(0.5)};
@@ -39,6 +44,8 @@ Color PinholeCamera::ray_color(const Ray& r, const RenderNodes* const world,
     return Color();
   }
 
+  // Ray escaped the scene: shade it with the background gradient, blending
+  // from blue to white with the ray's height.
   Vec3 unit_direction;
   try {
     unit_direction = normalize(r.direction());

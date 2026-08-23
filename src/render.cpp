@@ -8,6 +8,11 @@
 #include "common.h"
 #include "render_nodes.h"
 
+/**
+ * @file render.cpp
+ * @brief Single-threaded and multi-threaded render loops.
+ */
+
 void render_single_thread(Camera& camera, Film& film,
                           const RenderNodes* const world) {
   // Render loop
@@ -44,6 +49,8 @@ void render(Camera& camera, Film& film, const RenderNodes* const world) {
   std::vector<std::thread> threads;
   threads.reserve(num_threads);
 
+  // Renders the half-open band of rows [start_y, end_y). Each worker owns its
+  // own rows, so the shared `rows` buffer needs no locking.
   auto block_render = [&](const size_t start_y, const size_t end_y) {
     for (size_t y = start_y; y < end_y; ++y) {
       DataRow& row = rows[y];
@@ -55,6 +62,8 @@ void render(Camera& camera, Film& film, const RenderNodes* const world) {
     }
   };
 
+  // Boundaries are computed from the worker index rather than accumulated, so
+  // rounding never leaves a gap or an overlap between neighbouring bands.
   for (size_t worker_number = 0; worker_number < num_threads; ++worker_number) {
     const auto start_y{(worker_number * img_height) / num_threads};
     if (start_y >= img_height) break;

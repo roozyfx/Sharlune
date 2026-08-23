@@ -1,5 +1,10 @@
 #include "interval.h"
 
+/**
+ * @file interval.cpp
+ * @brief Shared Interval instances.
+ */
+
 const Interval& Interval::empty() {
   static const Interval instance;
   return instance;
