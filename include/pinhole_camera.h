@@ -61,8 +61,8 @@ class PinholeCamera : public Camera {
     v_ = cross(w_, u_);
 
     viewport_height_ = vfov2viewport_height(vertical_fov_, focal_length_);
-    viewport_width_ = viewport_height_ *
-                      (Float(image_width_) / static_cast<Float>(image_height_));
+    viewport_width_ = viewport_height_ * (static_cast<Float>(image_width_) /
+                                          static_cast<Float>(image_height_));
 
     viewport_u_ = viewport_width_ * u_;
     viewport_v_ = -viewport_height_ * v_;
