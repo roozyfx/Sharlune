@@ -28,21 +28,22 @@ class RenderNode {
    * @param mat The material to shade the geometry with.
    */
   explicit RenderNode(Hittable&& geom, Material mat)
-      : geometry_(std::move(geom)), material_(mat) {}
+      : geometry_(std::move(geom)),
+        material_(mat) {}
 
   /**
    * @brief Returns the geometry of this node.
    *
-   * @return A copy of the geometry handle; @ref Hittable copies deeply.
+   * @return A const reference of the geometry handle;
    */
-  inline Hittable geometry() const { return geometry_; }
+  inline const Hittable& geometry() const { return geometry_; }
 
   /**
    * @brief Returns the material of this node.
    *
-   * @return A copy of the material.
+   * @return A const reference of the material.
    */
-  inline Material material() const { return material_; }
+  inline const Material& material() const { return material_; }
 };
 
 #endif  // INCLUDE_RENDER_NODE_H_
