@@ -2,7 +2,10 @@
 
 #include "configuration.h"
 
+#include <sys/types.h>
+
 #include <algorithm>
+#include <cctype>
 #include <iostream>
 
 #include "vectormath.h"
@@ -12,7 +15,7 @@
  * @brief TOML parsing of the render settings.
  */
 
-Configuration loadConfig(const std::string& filepath) {
+Configuration loadConfig(std::string_view filepath) {
   Configuration config;
 
   // Parse the TOML file into a table
@@ -70,11 +73,14 @@ Configuration loadConfig(const std::string& filepath) {
   // Parse [Image]
   config.image.filename = tbl["Image"]["filename"].value_or("output");
   config.image.file_format = tbl["Image"]["file_format"].value_or("exr");
-  // Add extension to the filename
-  config.image.filename += "." + config.image.file_format;
   std::for_each(config.image.file_format.begin(),
                 config.image.file_format.end(),
-                [](char c) { return std::tolower(c); });
+                [](char& c) { return std::tolower(c); });
+  // make sure extension is all lower-case
+  std::ranges::for_each(config.image.file_format,
+                        [](char& c) { return std::tolower(c); });
+  // Add extension to the filename
+  config.image.filename += "." + config.image.file_format;
   config.image.max_val = tbl["Image"]["max_val"].value_or(65535);
   config.image.num_channels =
       tbl["Image"]["num_channels"].value_or(static_cast<size_t>(3));

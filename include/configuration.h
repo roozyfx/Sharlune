@@ -2,10 +2,10 @@
 #define INCLUDE_CONFIGURATION_H_
 // Don't want exceptions with Toml++
 #define TOML_EXCEPTIONS 0
+#include <string_view>
 #include <toml++/toml.hpp>
 
 #include "vectormath.h"
-
 /**
  * @file configuration.h
  * @brief Render settings read from the TOML configuration file.
@@ -50,6 +50,6 @@ struct Configuration {
  * @param filepath Path to the TOML configuration file.
  * @return The parsed configuration, or a default-constructed one on failure.
  */
-Configuration loadConfig(const std::string& filepath);
+Configuration loadConfig(std::string_view filepath);
 
 #endif  // INCLUDE_CONFIGURATION_H_
