@@ -34,3 +34,4 @@ function(add_benchmark name)
   endif()
 endfunction()
 
+add_benchmark(scene_hit_benchmark)
