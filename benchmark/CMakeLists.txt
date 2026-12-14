@@ -1,3 +1,11 @@
+# MSVC build fail with linking error, since sharlune_raytracer_lib is compiled with ASan. 
+# But benchmark is built without and MSVC build breaks 
+# (error LNK2038: mismatch detected for 'annotate_string' / annotate_vector / annotate_optional
+# : value '1' doesn't match value '0' in scene_hit_benchmark.cpp.obj)
+if(MSVC)
+  add_compile_options($<$<CONFIG:Debug>:/fsanitize=address>)
+endif()
+
 find_package(benchmark 1.8 CONFIG QUIET)
 
 if(NOT benchmark_FOUND)
